@@ -1,21 +1,11 @@
-import { Menu, Plus, RefreshCw, Database } from 'lucide-react';
+import { Menu, Plus, RefreshCw } from 'lucide-react';
 
 export default function Header({
   onOpenMobileNav,
   onOpenNewBooking,
   onRefresh,
   refreshing,
-  dbInfo,
 }) {
-  const isConnected = Boolean(dbInfo?.connected);
-  const badgeText = !dbInfo
-    ? 'Checking DB...'
-    : dbInfo.mode === 'mongodb-atlas'
-    ? 'MongoDB Atlas Live'
-    : dbInfo.connected
-    ? 'MongoDB Connected'
-    : 'Atlas Not Configured';
-
   return (
     <header className="sticky top-0 z-30 border-b border-sacred-border bg-sacred-cream/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
@@ -40,19 +30,6 @@ export default function Header({
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* DB Status Badge */}
-          <div
-            title={dbInfo?.error || dbInfo?.uriLabel || 'Checking database connection'}
-            className={`hidden items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium md:inline-flex ${
-              isConnected
-                ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                : 'border-amber-200 bg-amber-50 text-amber-800'
-            }`}
-          >
-            <Database className="h-3.5 w-3.5" />
-            <span>{badgeText}</span>
-          </div>
-
           <button
             type="button"
             onClick={onRefresh}

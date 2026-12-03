@@ -283,7 +283,6 @@ export default function App() {
             loadBookings(true);
           }}
           refreshing={refreshing}
-          dbInfo={dbInfo}
         />
 
         <main className="mx-auto w-full max-w-7xl flex-1 space-y-5 px-4 py-6 sm:px-6 lg:px-8">
